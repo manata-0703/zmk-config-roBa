@@ -1,10 +1,10 @@
+// エンコーダのスクロール量（小さくすると遅く、大きくすると速くなる）
+
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 80
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-
-// エンコーダのスクロール量（小さくすると遅く、大きくすると速くなる）
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 80
-
 #include <dt-bindings/zmk/pointing.h>
 
 &mt {
@@ -79,11 +79,13 @@
         };
 
         // エンコーダ用マウススクロール（時計回り → 上スクロール、反時計回り → 下スクロール）
+
         encoder_scroll: encoder_scroll {
             compatible = "zmk,behavior-sensor-rotate";
             label = "ENCODER_SCROLL";
             #sensor-binding-cells = <0>;
             bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
+
             tap-ms = <20>;
         };
     };
@@ -93,15 +95,13 @@
 
         default_layer {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R                 &kp T                                              &kp Y        &kp U  &lt 5 I    &kp O    &kp P
-&mt CAPS A        &kp S         &kp D         &kp F                 &kp G        &kp C_KBIA_CANCEL      &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                 &kp B        &kp SEMICOLON          &kp COLON      &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 TAB  &lt 2 SPACE  &mkp LCLK              &kp BACKSPACE  &lt 1 ENTER                             &lt 3 ESC
+&kp Q             &kp W         &kp E         &kp R                 &kp T                                            &kp Y        &kp U  &lt 5 I    &kp O    &kp P
+&mt CAPS A        &kp S         &kp D         &kp F                 &kp G      &kp C_KBIA_CANCEL      &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                 &kp B      &kp SEMICOLON          &kp COLON      &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 TAB  &kp SPACE  &mkp LCLK              &kp BACKSPACE  &lt 1 ENTER                             &lt 3 ESC
             >;
 
-            sensor-bindings =
-                <&encoder_scroll>,
-                <&encoder_scroll>;
+            sensor-bindings = <&encoder_scroll>, <&encoder_scroll>;
         };
 
         FUNCTION {
@@ -109,7 +109,7 @@
 &kp ESC  &kp EXCLAMATION  &kp AT_SIGN    &kp HASH   &kp LS(DOLLAR)                                       &kp PERCENT            &kp CARET       &kp AMPERSAND    &kp ASTERISK  &kp F5
 &trans   &trans           &trans         &kp GRAVE  &kp EQUAL       &trans         &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp LEFT_BRACE  &kp RIGHT_BRACE  &kp F9        &kp F10
 &trans   &trans           &kp BACKSLASH  &kp PIPE   &kp PLUS        &kp MINUS      &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &trans          &trans           &trans        &kp F11
-&trans   &trans           &trans         &trans     &trans          &trans         &trans                &trans                                                                &kp F12
+&trans   &trans           &trans         &trans     &trans          &trans         &trans                &trans                                                                &kp DEL
             >;
         };
 
@@ -153,10 +153,10 @@
 
         layer_6 {
             bindings = <
-&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5                              &kp NUMBER_6  &kp N7  &kp N8  &kp N9  &kp N0
-&trans        &trans        &trans        &trans        &trans  &trans         &trans       &trans        &trans  &trans  &trans  &trans
-&trans        &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans         &bootloader  &trans        &trans  &trans  &trans  &bt BT_CLR
-&trans        &trans        &trans        &trans        &trans  &mkp RCLK      &trans       &trans                                &bt BT_CLR_ALL
+&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5                                &kp NUMBER_6  &kp N7  &kp N8  &kp N9  &kp N0
+&trans        &trans        &trans        &trans        &kp END   &trans         &trans       &trans        &trans  &trans  &trans  &trans
+&trans        &trans        &trans        &trans        &kp HOME  &trans         &bootloader  &trans        &trans  &trans  &trans  &trans
+&trans        &trans        &trans        &trans        &trans    &mkp RCLK      &trans       &trans                                &trans
             >;
         };
     };
